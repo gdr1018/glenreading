@@ -7,7 +7,7 @@ My favorite books from each year, published with GitHub Pages at https://gdr1018
 Open `index.html`, find the book list near the bottom (the block marked `HOW TO EDIT`), and add a line under the right year:
 
 ```json
-{"title": "Book Title", "author": "Author Name", "isbn": "9780000000000"},
+{"title": "Book Title", "author": "Author Name", "genres": ["Fiction"], "isbn": "9780000000000"},
 ```
 
 Commit the change. A GitHub Action (`.github/workflows/publish.yml`) then downloads the cover from Open Library into `images/ISBN.jpg` and commits it. GitHub Pages publishes from the `main` branch, so the site updates within a minute or two.
@@ -19,6 +19,7 @@ Commit the change. A GitHub Action (`.github/workflows/publish.yml`) then downlo
   - `"cover": "https://..."` uses a specific image.
   - `"cover": "none"` skips the download, and the page shows a colored title card.
   - You can also drop your own image into `images/` named `ISBN.jpg`. The Action never overwrites an existing file.
+- `"genres"` puts the book under those genre links at the top of the page. A book can have more than one. Each genre also gets its own shareable link, like `/glenreading/#fiction`. Spell genres consistently, or a near-duplicate like "Memoirs" becomes its own link. Current genres: Memoir & Biography, Fiction, History, Business & Tech, Ideas & Self-Help, Politics & Society, True Crime.
 - Books without an ISBN link to a Bookshop.org search instead.
 - Add `"link": "https://..."` to point a book somewhere else.
 
