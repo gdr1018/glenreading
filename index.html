@@ -55,7 +55,6 @@
   nav.genres a small { opacity: .7; margin-left: 3px; }
   nav.years { border-bottom: 0 !important; }
   .hidden { display: none !important; }
-  .meta .yr { display: none; color: var(--muted); font-size: 12px; margin-top: 2px; }
   body.by-genre nav.years { display: none; }
   body.by-genre nav.genres { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--rule); }
   body.by-genre #list {
@@ -66,7 +65,6 @@
   }
   body.by-genre section.year, body.by-genre .grid { display: contents; }
   body.by-genre section.year h2 { display: none; }
-  body.by-genre .meta .yr { display: block; }
   section.year { margin-top: 48px; scroll-margin-top: 16px; }
   section.year h2 {
     font-family: Fraunces, Georgia, serif;
@@ -310,7 +308,6 @@ var BOOKSHOP_AFFILIATE_ID = '127010';
       var meta = el('div', 'meta');
       meta.appendChild(el('div', 'title', b.title));
       if (b.author) meta.appendChild(el('div', 'author', b.author));
-      meta.appendChild(el('div', 'yr', y));
       link.appendChild(meta);
       link._genres = b.genres || [];
       link._year = y;
