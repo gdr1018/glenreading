@@ -355,6 +355,7 @@ var BOOKSHOP_AFFILIATE_ID = '127010';
     });
     Object.keys(genreLinks).forEach(function (k) { genreLinks[k].classList.toggle('on', k === key); });
     document.body.classList.toggle('by-genre', !!g);
+    layout();
   }
 
   function fromHash() {
@@ -362,6 +363,25 @@ var BOOKSHOP_AFFILIATE_ID = '127010';
     if (/^y\d{4}$/.test(h)) { apply(''); return; }
     apply(h);
   }
+  // Balance each year's rows: same card size everywhere, rows as even as possible
+  var MIN_CARD = 140, GAP = 22;
+  function layout() {
+    var byGenre = document.body.classList.contains('by-genre');
+    var W = list.clientWidth;
+    var maxCols = Math.max(1, Math.floor((W + GAP) / (MIN_CARD + GAP)));
+    var cardW = (W - (maxCols - 1) * GAP) / maxCols;
+    sections.forEach(function (s) {
+      var grid = s.sec.querySelector('.grid');
+      if (byGenre) { grid.style.gridTemplateColumns = ''; return; }
+      var n = grid.querySelectorAll('a.book:not(.hidden)').length || 1;
+      var rows = Math.ceil(n / maxCols);
+      var cols = Math.ceil(n / rows);
+      grid.style.gridTemplateColumns = 'repeat(' + cols + ', ' + cardW + 'px)';
+    });
+  }
+  var resizeTimer;
+  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 100); });
+
   window.addEventListener('hashchange', fromHash);
   fromHash();
 })();
