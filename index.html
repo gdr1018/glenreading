@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glen Roth · Favorite Books</title>
+<meta name="description" content="My favorite books from each year, going back to 2014.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #1f1d1a;
+    --muted: #6f6a62;
+    --rule: #e4dfd6;
+    --accent: #9a4a2a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 Inter, system-ui, -apple-system, sans-serif;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 56px 24px 80px; }
+  header h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    line-height: 1.1;
+    margin: 0 0 10px;
+  }
+  header p { margin: 0; color: var(--muted); max-width: 560px; }
+  nav.years {
+    display: flex; flex-wrap: wrap; gap: 6px 14px;
+    margin: 28px 0 8px; padding: 14px 0;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+  }
+  nav.years a { color: var(--muted); text-decoration: none; }
+  nav.years a:hover { color: var(--accent); }
+  section.year { margin-top: 48px; scroll-margin-top: 16px; }
+  section.year h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600; font-size: 1.6rem;
+    margin: 0 0 20px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  section.year h2 small { font: 500 13px Inter, sans-serif; color: var(--muted); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 28px 22px;
+  }
+  .book { text-decoration: none; color: inherit; display: block; }
+  .cover {
+    aspect-ratio: 2 / 3;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #e9e4da;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 16px rgba(0,0,0,.08);
+    transition: transform .15s ease, box-shadow .15s ease;
+    position: relative;
+  }
+  .book:hover .cover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(0,0,0,.1), 0 12px 24px rgba(0,0,0,.12); }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .3s; }
+  .cover img.loaded { opacity: 1; }
+  .cover .ph {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 14px 12px;
+    color: #fff;
+    font-family: Fraunces, Georgia, serif;
+  }
+  .cover .ph .t { font-size: 15px; line-height: 1.2; font-weight: 600; }
+  .cover .ph .a { font: 500 11px Inter, sans-serif; opacity: .85; text-transform: uppercase; letter-spacing: .04em; }
+  .cover.has-img .ph { display: none; }
+  .meta { margin-top: 10px; }
+  .meta .title { font-weight: 500; font-size: 14px; line-height: 1.3; }
+  .meta .author { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Glen's Favorite Books</h1>
+    <p>A few standouts from each year of reading, going back to 2014.</p>
+  </header>
+  <nav class="years" id="years"></nav>
+  <div id="list"></div>
+  <footer>Covers from <a href="https://openlibrary.org">Open Library</a>.</footer>
+</main>
+
+<!--
+  HOW TO EDIT: add, remove or reorder books in the list below.
+  Each book is { "title": "...", "author": "...", "isbn": "978..." }.
+  The ISBN links the book to bookshop.org/a/127010/ISBN and names its cover
+  file, images/ISBN.jpg. When you commit, a GitHub Action downloads any
+  missing covers from Open Library and publishes the site.
+  Optional: "cover": "978..." to take the cover from a different edition,
+  "cover": "https://..." for a specific image, or "cover": "none" to skip it.
+  Optional: "link": "https://..." to point the book somewhere else.
+-->
+<script type="application/json" id="books">
+{
+  "2026": [
+    {"title": "The Road to Tender Hearts", "author": "Annie Hartnett", "isbn": "9780593873441"},
+    {"title": "The Correspondent", "author": "Virginia Evans", "isbn": "9780593798430"},
+    {"title": "Hazel Says No", "author": "Jessica Berger Gross", "isbn": "9781335015129"},
+    {"title": "Good People", "author": "Patmeena Sabit", "isbn": "9780593801062"},
+    {"title": "The Art Thief", "author": "Michael Finkel", "isbn": "9780525657323"},
+    {"title": "Blockers", "author": "Michael Lewis", "isbn": "9781324131656"},
+    {"title": "How to Rule the World", "author": "Theo Baker", "isbn": "9780593832837"},
+    {"title": "Defiance", "author": "Loubna Mrie", "isbn": "9781984880000"},
+    {"title": "Heart the Lover", "author": "Lily King", "isbn": "9780802165176"},
+    {"title": "King of Kings", "author": "Scott Anderson", "isbn": "9780385548076"}
+  ],
+  "2025": [
+    {"title": "The Extraordinary Life of Sam Hell", "author": "Robert Dugoni", "isbn": "9781503948976"},
+    {"title": "Apple in China", "author": "Patrick McGee", "isbn": "9781668053379"},
+    {"title": "Daisy Jones & The Six", "author": "Taylor Jenkins Reid", "isbn": "9781524798628"},
+    {"title": "Careless People", "author": "Sarah Wynn-Williams", "isbn": "9781250391230"},
+    {"title": "This American Woman", "author": "Zarna Garg", "isbn": "9780593975022"},
+    {"title": "Culpability", "author": "Bruce Holsinger", "isbn": "9781954118966"},
+    {"title": "The Carpool Detectives", "author": "Chuck Hogan", "isbn": "9780593733226"}
+  ],
+  "2024": [
+    {"title": "King: A Life", "author": "Jonathan Eig", "isbn": "9780374279295"},
+    {"title": "James", "author": "Percival Everett", "isbn": "9780385550369"},
+    {"title": "The Showman", "author": "Simon Shuster", "isbn": "9780063307421"},
+    {"title": "When Crack Was King", "author": "Donovan X. Ramsey", "isbn": "9780525511809"},
+    {"title": "Bel Canto", "author": "Ann Patchett", "isbn": "9780060838720"},
+    {"title": "Small and Mighty", "author": "Sharon McMahon", "isbn": "9780593541678"},
+    {"title": "Finite and Infinite Games", "author": "James P. Carse", "isbn": "9781476731711"},
+    {"title": "When the Sea Came Alive", "author": "Garrett M. Graff", "isbn": "9781668027813"},
+    {"title": "Unit X", "author": "Raj M. Shah & Christopher Kirchhoff", "isbn": "9781668031384"}
+  ],
+  "2023": [
+    {"title": "The Escape Artist", "author": "Jonathan Freedland", "isbn": "9780063112339"},
+    {"title": "The Creative Act: A Way of Being", "author": "Rick Rubin", "isbn": "9780593652886"},
+    {"title": "Stay True", "author": "Hua Hsu", "isbn": "9780385547772"},
+    {"title": "You Have to Be Prepared to Die Before You Can Begin to Live", "author": "Paul Kix", "isbn": "9781250807694"},
+    {"title": "Bright Young Women", "author": "Jessica Knoll", "isbn": "9781501153228"},
+    {"title": "Demon Copperhead", "author": "Barbara Kingsolver", "isbn": "9780063251922"},
+    {"title": "Breaking Through", "author": "Katalin Karikó", "isbn": "9780593443163"},
+    {"title": "The Wager", "author": "David Grann", "isbn": "9780385534260"}
+  ],
+  "2022": [
+    {"title": "The Lincoln Highway", "author": "Amor Towles", "isbn": "9780735222359"},
+    {"title": "Season of the Witch", "author": "David Talbot", "isbn": "9781439108246"},
+    {"title": "Hello, Molly!", "author": "Molly Shannon", "isbn": "9780063056237"},
+    {"title": "Know My Name", "author": "Chanel Miller", "isbn": "9780735223707"},
+    {"title": "Tomorrow, and Tomorrow, and Tomorrow", "author": "Gabrielle Zevin", "isbn": "9780593321201"},
+    {"title": "Killers of the Flower Moon", "author": "David Grann", "isbn": "9780385534246"},
+    {"title": "No Visible Bruises", "author": "Rachel Louise Snyder", "isbn": "9781635570977"}
+  ],
+  "2021": [
+    {"title": "Rise and Kill First", "author": "Ronen Bergman", "isbn": "9781400069712"},
+    {"title": "Never Split the Difference", "author": "Chris Voss", "isbn": "9780062407801"},
+    {"title": "The Anthropocene Reviewed", "author": "John Green", "isbn": "9780525555216"},
+    {"title": "Tiny Beautiful Things", "author": "Cheryl Strayed", "isbn": "9780307949332"},
+    {"title": "The Light of Days", "author": "Judy Batalion", "isbn": "9780062874214"}
+  ],
+  "2020": [
+    {"title": "Notes on a Silencing", "author": "Lacy Crawford", "isbn": "9780316491556"},
+    {"title": "To Start a War", "author": "Robert Draper", "isbn": "9780525561040"},
+    {"title": "The Killer Angels", "author": "Michael Shaara", "isbn": "9780345348104"},
+    {"title": "Mindset", "author": "Carol S. Dweck", "isbn": "9780345472328"},
+    {"title": "I Am, I Am, I Am", "author": "Maggie O'Farrell", "isbn": "9780525520221"}
+  ],
+  "2019": [
+    {"title": "Beastie Boys Book", "author": "Michael Diamond & Adam Horovitz", "isbn": "9780812995541"},
+    {"title": "Shantaram", "author": "Gregory David Roberts", "isbn": "9780312330538"},
+    {"title": "Three Women", "author": "Lisa Taddeo", "isbn": "9781451642292"},
+    {"title": "The Ride of a Lifetime", "author": "Robert Iger", "isbn": "9780399592096"},
+    {"title": "The Subtle Art of Not Giving a F*ck", "author": "Mark Manson", "isbn": "9780062457714"},
+    {"title": "The Only Plane in the Sky", "author": "Garrett M. Graff", "isbn": "9781501182204"},
+    {"title": "Ghettoside", "author": "Jill Leovy", "isbn": "9780385529983"},
+    {"title": "Our Man", "author": "George Packer", "isbn": "9780307958020"},
+    {"title": "Open", "author": "Andre Agassi", "isbn": "9780307268198", "cover": "9780307388407"},
+    {"title": "Range", "author": "David Epstein", "isbn": "9780735214484"},
+    {"title": "The Last Black Unicorn", "author": "Tiffany Haddish", "isbn": "9781501181825"},
+    {"title": "Say Nothing", "author": "Patrick Radden Keefe", "isbn": "9780385521314"}
+  ],
+  "2018": [
+    {"title": "The Opposite of Spoiled", "author": "Ron Lieber", "isbn": "9780062247018"},
+    {"title": "Bad Blood", "author": "John Carreyrou", "isbn": "9781524731656"},
+    {"title": "Red Notice", "author": "Bill Browder", "isbn": "9781476755717"},
+    {"title": "Crucial Conversations", "author": "Kerry Patterson", "isbn": "9781260474183"},
+    {"title": "Born a Crime", "author": "Trevor Noah", "isbn": "9780399588174"},
+    {"title": "Winners Take All", "author": "Anand Giridharadas", "isbn": "9780451493248"},
+    {"title": "Educated", "author": "Tara Westover", "isbn": "9780399590504", "cover": "none"},
+    {"title": "The Color of Law", "author": "Richard Rothstein", "isbn": "9781631492853"},
+    {"title": "Beautiful Boy", "author": "David Sheff", "isbn": "9780547203881"}
+  ],
+  "2017": [
+    {"title": "Just Mercy", "author": "Bryan Stevenson", "isbn": "9780812984965"},
+    {"title": "Radical Candor", "author": "Kim Scott", "isbn": "9781250103505"},
+    {"title": "Churchill and Orwell", "author": "Thomas E. Ricks", "isbn": "9781594206139"},
+    {"title": "Evicted", "author": "Matthew Desmond", "isbn": "9780553447439"},
+    {"title": "In Cold Blood", "author": "Truman Capote", "isbn": "9780679745587"}
+  ],
+  "2016": [
+    {"title": "Barbarians at the Gate", "author": "Bryan Burrough & John Helyar", "isbn": "9780061655555"},
+    {"title": "Alexander Hamilton", "author": "Ron Chernow", "isbn": "9780143034759"},
+    {"title": "All the Light We Cannot See", "author": "Anthony Doerr", "isbn": "9781476746586"},
+    {"title": "Shoe Dog", "author": "Phil Knight", "isbn": "9781501135910"}
+  ],
+  "2015": [
+    {"title": "Thirteen Days in September", "author": "Lawrence Wright", "isbn": "9780385352031"},
+    {"title": "The Wright Brothers", "author": "David McCullough", "isbn": "9781476728742"},
+    {"title": "Between the World and Me", "author": "Ta-Nehisi Coates", "isbn": "9780812993547"}
+  ],
+  "2014": [
+    {"title": "The Outsiders: Eight Unconventional CEOs", "author": "William N. Thorndike", "isbn": "9781422162675"},
+    {"title": "The Power of Habit", "author": "Charles Duhigg", "isbn": "9781400069286"},
+    {"title": "The Man He Became", "author": "James Tobin", "isbn": "9780743265157"}
+  ]
+}
+</script>
+
+<script>
+var BOOKSHOP_AFFILIATE_ID = '127010';
+
+(function () {
+  var data = JSON.parse(document.getElementById('books').textContent);
+  var years = Object.keys(data).sort(function (a, b) { return b - a; });
+  var palette = ['#7a4b3a', '#2f4b5c', '#4f5d3a', '#6b3f5e', '#8a6a2c', '#3d5a54', '#5a4a7a', '#7d3c3c'];
+  var nav = document.getElementById('years');
+  var list = document.getElementById('list');
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+  function bookLink(b) {
+    if (b.link) return b.link;
+    if (b.isbn) return 'https://bookshop.org/a/' + BOOKSHOP_AFFILIATE_ID + '/' + b.isbn;
+    return 'https://bookshop.org/search?keywords=' + encodeURIComponent(b.title + ' ' + (b.author || ''));
+  }
+
+  function addCover(cover, b) {
+    if (!b.isbn || b.cover === 'none') return;
+    var img = new Image();
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.onload = function () {
+      if (img.naturalWidth > 1) { img.className = 'loaded'; cover.classList.add('has-img'); }
+    };
+    img.onerror = function () { img.remove(); };
+    img.src = 'images/' + b.isbn + '.jpg';
+    cover.appendChild(img);
+  }
+
+  var n = 0;
+  years.forEach(function (y) {
+    var a = el('a', null, y); a.href = '#y' + y; nav.appendChild(a);
+    var sec = el('section', 'year'); sec.id = 'y' + y;
+    var h = el('h2', null, y);
+    h.appendChild(el('small', null, data[y].length + (data[y].length === 1 ? ' book' : ' books')));
+    sec.appendChild(h);
+    var grid = el('div', 'grid');
+    data[y].forEach(function (b) {
+      var link = el('a', 'book');
+      link.href = bookLink(b);
+      link.target = '_blank'; link.rel = 'noopener';
+      var cover = el('div', 'cover');
+      cover.style.background = palette[n++ % palette.length];
+      var ph = el('div', 'ph');
+      ph.appendChild(el('div', 't', b.title));
+      ph.appendChild(el('div', 'a', b.author || ''));
+      cover.appendChild(ph);
+      addCover(cover, b);
+      link.appendChild(cover);
+      var meta = el('div', 'meta');
+      meta.appendChild(el('div', 'title', b.title));
+      if (b.author) meta.appendChild(el('div', 'author', b.author));
+      link.appendChild(meta);
+      grid.appendChild(link);
+    });
+    sec.appendChild(grid);
+    list.appendChild(sec);
+  });
+})();
+</script>
+</body>
+</html>
