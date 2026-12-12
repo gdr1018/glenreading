@@ -10,7 +10,7 @@ Open `index.html`, find the book list near the bottom (the block marked `HOW TO 
 {"title": "Book Title", "author": "Author Name", "isbn": "9780000000000"},
 ```
 
-Commit the change. A GitHub Action (`.github/workflows/publish.yml`) then downloads the cover from Open Library into `images/ISBN.jpg`, commits it, and republishes the site. This takes a minute or two.
+Commit the change. A GitHub Action (`.github/workflows/publish.yml`) then downloads the cover from Open Library into `images/ISBN.jpg` and commits it. GitHub Pages publishes from the `main` branch, so the site updates within a minute or two.
 
 - The ISBN links the book to its Bookshop.org page through affiliate ID 127010 (`https://bookshop.org/a/127010/ISBN`). The ID is set once near the bottom of `index.html` as `BOOKSHOP_AFFILIATE_ID`.
 - Use the ISBN of the US edition you want people to buy. The cover comes from that same ISBN.
